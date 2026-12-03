@@ -323,6 +323,11 @@ The shortest reliable diagnostic and recovery procedure.
   </thead>
   <tbody>
     <tr>
+      <td style="white-space: nowrap;">2026-12-03</td>
+      <td><a href="windows/2026-12-03-npm-v12-install-script-restrictions-unigetui-incident.md">npm v12 installation-script restrictions - UniGetUI global update incident - npm v12.2.3 default-deny install scripts; <code>@opencode/cli</code> 2.4.3→2.4.4 blocked <code>postinstall</code>, exit 0 vs lifecycle vs UniGetUI caution; <code>allowScripts</code> semantics independently verified; confirmed <code>--allow-scripts=@opencode/cli</code> repair; final 10-package allowlist; <code>.npmrc</code> backup + permissions + no-credential checks; <code>unix-dgram</code> blocked; <code>esbuild</code>; protobufjs/Pi/Netlify/PM2; <code>npm audit -g</code> unsupported; OSV scan (not applied); security assessment; Brunei PDPO 2025; rollback; no mutation</a></td>
+      <td style="white-space: nowrap;">Fixed / Verified; follow-up items remain</td>
+    </tr>
+    <tr>
       <td style="white-space: nowrap;">2026-11-23</td>
       <td><a href="windows/2026-11-23-9router-ebusy-lessons-beyond-pm2-stop.md">9Router npm <code>EBUSY</code> update: lessons beyond stopping PM2 — <code>pm2 stop all</code> was not enough; installing only after a <code>node.exe</code> scan showed no 9Router process fixed it; blocked <code>postinstall</code> reviewed and left blocked; <code>EADDRINUSE</code> on 20128 traced to OmniRoute</a></td>
       <td style="white-space: nowrap;">Fixed / Verified; follow-up items remain</td>
