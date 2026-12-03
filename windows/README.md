@@ -2,6 +2,14 @@
 
 The [root README](../README.md#windows) contains the complete dated Windows index.
 
+## npm v12 installation-script restrictions
+
+| Date | Runbook | Status |
+| --- | --- | --- |
+| 2026-12-03 | [npm v12 installation-script restrictions - UniGetUI global update incident (`@opencode/cli` 2.4.3→2.4.4; blocked `postinstall`; exit 0 vs lifecycle; `allowScripts`; npm v12.2.3; 22 globals; `npm audit -g` unsupported; OSV scan; security audit; rollback; PDPO)](2026-12-03-npm-v12-install-script-restrictions-unigetui-incident.md) | Fixed / Verified; follow-up items remain |
+
+The 2026-12-03 runbook documents UniGetUI on Windows 11 updating global `@opencode/cli` 2.4.3→2.4.4 under **npm v12.2.3 default-deny installation scripts**: npm exit 0 + blocked `postinstall` vs script execution vs UniGetUI caution; root cause independently verified against installed npm source + shipped docs + upstream v12.2.3 + RFC#868; confirmed repair `npm install -g @opencode/cli@2.4.4 --allow-scripts=@opencode/cli`; final 10-package `allow-scripts` allowlist (unchanged); `ignore-scripts=false`, `dangerously-allow-all-scripts=false`, `strict-allow-scripts=false`; `.npmrc` backup + ACL + no-credential checks; `unix-dgram` intentionally blocked; `esbuild` authorised; `protobufjs@7.6.6` vs 8.8.1 not upgraded; Pi/`pi-mcp-extension@1.16.8` + nested `@earendil-works/*@1.7.0` preserved; Netlify `@27.22.1` deployment not tested; PM2 `7.1.3`/`7.1.2` deferred; `npm audit -g` unsupported + read-only OSV (22 pkgs/68 advisories, none applied); confirmed `invalid: react@19.2.8`, `openclaw` PATH-shadow, `.opencode-ai-BJmoLr0a` leftover; Brunei PDPO 2025 considerations; no mutation; not committed. Historical `EBUSY` under PM2 is separate (see below).
+
 ## OmniRoute update recovery
 
 | Date | Runbook | Status |
