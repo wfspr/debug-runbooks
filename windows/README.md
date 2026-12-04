@@ -2,6 +2,14 @@
 
 The [root README](../README.md#windows) contains the complete dated Windows index.
 
+## OpenCode Orchestrator AUTO-FREE billing guard repair
+
+| Date | Runbook | Status |
+| --- | --- | --- |
+| 2026-12-04 | [OpenCode Orchestrator AUTO-FREE billing guard repair on Windows 11](2026-12-04-opencode-orchestrator-auto-free-billing-guard-repair.md) | Fixed / Verified; partial status; unresolved guard fail-open paths and publication blockers remain |
+
+The 2026-12-04 runbook records a static-vs-effective model mismatch: agent frontmatter pointed to the verified free model, but an active session persisted an excluded ERNIE override, while the installed guard was still a V1 export that OpenCode 2.4.4 could not load. It preserves the LEGACY architecture and five-profile design, documents the HTTP 402/cooldown classification, AUTO-FREE strict activation with one time-limited verified model, billing-aware reroll, benchmark recommendation validation, the V1 loader failure, the V2 `{ id, setup }` repair with five domain hooks, session-level enforcement, and the controlled `opencode service restart` that activated the guard in the background service. It also records the later supported `websearch=deny` permission applied only to the eight Orchestrator agents, with `webfetch` and local research tools left intact, profile-scoped limitation stated, and non-chargeable local verification. Final recorded results are mocked `PASS=31`, runtime `RUNTIME_PASS=4`, a zero-cost free-model delegation smoke, and a zero-cost permission probe; catalog registration, `codesearch`, and unlimited hook coverage are explicitly not claimed. Brunei PDPO considerations, rollback checkpoints, and publication limits are included.
+
 ## OmniRoute update recovery
 
 | Date | Runbook | Status |
