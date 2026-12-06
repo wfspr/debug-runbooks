@@ -6,6 +6,11 @@
 
 **Platform:** Windows
 
+*EDIT*
+Date: - 2026-12-06
+Edited what: - Clarified verified recovery, removed an incomplete plugin example, and separated observed results from unverified guard behavior.
+Edited by: - Dozz at the repository owner's request.
+
 ---
 
 ## 1. Summary
@@ -14,7 +19,9 @@ On this workstation the OpenCode Orchestrator had been configured for a zero-met
 
 The repair retained the existing LEGACY configuration, kept AUTO-FREE as the strict default, replaced the legacy reroll script with a billing-aware fail-closed version, ported the guard to the V2 plugin API, validated the **effective session model** rather than only agent frontmatter, restarted the background service in a controlled way, and then applied a scoped V2 permission rule denying hosted `websearch` on the eight Orchestrator-scoped agents only.
 
-The observed incident path was fixed and verified, but a later read-only security review found unresolved fail-open paths in the guard itself: missing/corrupt state was allowed, AUTO-FREE eligibility checks did not enforce the documented risk fields, hook-registration failures were swallowed, and a payload model could take precedence over a pinned session model. Those guard issues are now fixed and retested in section 8. The documentation is accurate about the observed repair and does **not** claim comprehensive billing enforcement until those guard issues are fixed and retested; section 11 lists remaining limitations.
+The V2 plugin loaded and blocked the specific ineligible session model in the recorded runtime check. That result does not establish complete billing enforcement. A prior review raised four cases that need evidence tied to the final guard hash: missing or corrupt state, billing-risk fields, registration failure, and conflicts between a pinned session model and a payload model. See section 8 for the recorded results and the evidence still missing.
+
+This is an incident record and a recovery reference for a host with a verified post-fix backup. It is not a standalone installation or repair recipe.
 
 ---
 
@@ -138,28 +145,11 @@ Capability nuance: in AUTO-FREE the available pool is driven by a single `tool_c
 
 ### 6.6 V2 billing guard repair
 
-The guard was rewritten as a V2 plugin:
+The original repair replaced the V1 factory with a V2 plugin. The diagnostic trace recorded five registrations: `session.prompt`, `session.switchModel`, `session.resume`, `aisdk.language`, and `aisdk.sdk`. The test in section 8 recorded one ineligible-model block. It did not independently verify that no upstream request was sent.
 
-```ts
-export default {
-  id: "orchestrator.billing-guard",
-  async setup(ctx) {
-    // domain hooks registered here
-  },
-};
-```
+The complete V2 plugin and companion scripts are not included in this public record. Recovery requires the verified post-fix canonical and mirror files from section 9, plus the matching local Orchestrator scripts, profile state, registry with freshly verified billing evidence, and the cooldown ledger. Do not recreate the plugin from the hook names or substitute another version. On a fresh host without a trusted copy, stop and obtain the complete, versioned implementation and prerequisites from the maintainer before enabling inference.
 
-Five hooks are registered and were observed in the diagnostic trace:
-
-- `session.prompt`
-- `session.switchModel`
-- `session.resume`
-- `aisdk.language`
-- `aisdk.sdk`
-
-`session.prompt`, `switchModel`, and `resume` resolve the **effective** session model through `ctx.session.get({ sessionID })` and block before upstream dispatch when the model lacks fresh verified evidence. `aisdk.language` and `aisdk.sdk` provide defence-in-depth at model construction. Canonical and mirror files are byte-identical and share the SHA-256 recorded in section 2.
-
-`model.transform` / `agent.transform` are not claimed as active filtering in 2.4.4: the registration path is a silent no-op in this build. They are not enforcement evidence. `tool.hook` is also not a reliable surface for this purpose; V2.4.4 has no `codesearch` action or tool string.
+`model.transform` and `agent.transform` were inert in this build. They are not enforcement evidence. The `codesearch` action was unavailable.
 
 ### 6.7 Controlled background-service restart
 
@@ -184,7 +174,7 @@ This is agent-scoped; no global config and no built-in agents were changed. Open
 
 ## 7. Commands
 
-Run these in PowerShell 7 from the workstation. Replace `<USER>` with the local account name when adapting outside this host. Commands that change state are marked.
+These commands are retained for the original PowerShell 7 environment and assume the verified local scripts are already installed. They do not install or repair the guard. Replace `<USER>` with the local account name. Commands that change state are marked.
 
 ```powershell
 # Read-only: active profile, assignments, model evidence
@@ -196,9 +186,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File C:\Users\<USER>\.config\opencode\o
 # Read-only: confirm resolved agent permissions in the installed runtime
 opencode debug agents
 
-# Fail-closed launcher for real work (preflights guard load before inference)
+# Launcher version check only; not evidence of billing enforcement
 pwsh -NoProfile -ExecutionPolicy Bypass -File C:\Users\<USER>\.config\opencode\orchestrator\orchestrator-safe-launch.ps1 --version
-pwsh -NoProfile -ExecutionPolicy Bypass -File C:\Users\<USER>\.config\opencode\orchestrator\orchestrator-safe-launch.ps1 run --model openrouter/openrouter/free "task text"
 
 # Deterministic local suites; no real provider calls in the mocked suite
 pwsh -NoProfile -ExecutionPolicy Bypass -File C:\Users\<USER>\.config\opencode\orchestrator\tests\run-mocked-tests.ps1
@@ -229,16 +218,20 @@ Paid-profile activation requires an approved artifact and `-Force`; it is not pa
 | Check | Recorded result | What it does not prove |
 | --- | --- | --- |
 | Cold-start guard load after restart | A recorded run ID (redacted in public copy) loaded `plugins\billing-guard.ts`; zero `PluginModule.LoadError` / billing-guard load failures after the corrected restart | Plugin load alone does not prove hooks registered or policy evaluated |
-| Hook registration trace | `SHAPE` plus `REGISTERED` lines for all five domain hooks in the diagnostic pass | Registration is best-effort and errors are swallowed; `model.transform` / `agent.transform` are inert in 2.4.4 |
+| Hook registration trace | `SHAPE` plus `REGISTERED` lines for all five domain hooks in the diagnostic pass | Successful registrations do not establish behavior when a required registration fails; `model.transform` and `agent.transform` were inert in 2.4.4 |
 | Ineligible-model block | Session pinned to ERNIE returned HTTP 500 with `OrchestratorBillingGuardError: missing or expired billing evidence`; session model unchanged | The runtime test asserts non-`ok` output plus a `decision=block` trace line; it does not independently prove absence of an upstream call |
-| Mocked suite | `PASS=31`, fail 0 (17 static, 13 mocked, 1 controlled-runtime) | Static/mocked checks do not prove all live dispatch paths; the mocked risk-field checks are stronger than the live guard |
-| Logic harness (billing-guard-logic-harness.mjs) | `17/17` pass (7 new conflict/identity tests added) | Logic-only verification; does not prove actual OpenCode hook execution |
+| Mocked suite | `PASS=31`, fail 0 (17 static, 13 mocked, 1 controlled-runtime) | Mocked risk-field results are not evidence of live checks on the final guard hash |
+| Logic harness (billing-guard-logic-harness.mjs) | `17/17` pass | Logic-only verification; does not prove actual OpenCode hook execution |
 | Runtime suite | `RUNTIME_PASS=4` (load, hook registration, ineligible blocked, eligible allowed) | The allow-path trace was in a temporary root deleted by the test, so that evidence is not retained post-hoc |
 | Delegation smoke | One `research` child on an eligible AUTO-FREE free model; `cost=0` | One free-model delegation does not prove every nested dispatch path |
 | Trace hygiene | Live `guard-runtime.log` absent after blocked prompts; only archived diagnostic copies remain | Archived traces contain model/decision/reason and context key names; an unresolved session lookup logs a session identifier |
 | Safe launcher | `--version` exited 0 | The launcher checks load-error strings only; it does not assert hook registration or guard hash |
 
-### 8.2 Scoped `websearch` verification after the final change
+### 8.2 Evidence still needed
+
+The records above do not tie live negative tests for missing/corrupt state, all documented billing-risk fields, failed hook registration, or a pinned-model/payload conflict to the exact SHA-256 in section 2. Treat these cases as unverified for that revision, not as resolved. A follow-up should record the guard hash, OpenCode version, test case and observed outcome for each control. Do not use paid inference as a verification method.
+
+### 8.3 Scoped `websearch` verification after the final change
 
 The verification was local and non-chargeable:
 
@@ -254,7 +247,7 @@ Expected `opencode debug agents` result for the eight scoped agents:
 websearchRules=1 websearchDeny=1 webfetchDeny=0
 ```
 
-### 8.3 Repository validation
+### 8.4 Repository validation
 
 The Markdown draft and indexes were checked locally with the repository's own pipeline. Run these from `site/` before any commit:
 
@@ -285,18 +278,18 @@ git diff --check
 git status --short
 ```
 
-The status in the published index must be updated to `Partial / Observed paths verified; unresolved guard fail-open paths and publication blockers remain` to match section 11.
+The results above describe an earlier draft; they are not validation results for the current PR revision.
 
 ---
 
-## 9. Final working state
+## 9. Recorded working state
 
 - `AUTO-FREE` is active and default; enforcement is strict; `runtime_paid_approved=false`.
 - All eight Orchestrator agents use models from the verified AUTO-FREE pool: `openrouter/openrouter/free`, `openrouter/baidu/ernie-5.5-flash-preview:free`; `opencode/big-pickle` is no longer in the pool (daily allowance exhausted on this host).
 - The V2 guard and its mirror share SHA-256 `386A2AAD85A3BB7F48F775A85F481AE57732232B04C8736852CE01B24838C82C`.
 - The background service is version 2.4.4 on a redacted loopback endpoint; diagnostic tracing is off.
 - Hosted `websearch` is denied only for the eight Orchestrator-scoped agents; `webfetch` and local research tools are unaffected. The billing guard itself is not agent-scoped.
-- Repository documentation changes are prepared but left uncommitted and unpublished. Publication is paused because section 11 lists unresolved guard blockers.
+- This snapshot reflects the incident date, not current pricing, service state, or proof of every billing control.
 
 ### Rollback target
 
@@ -335,27 +328,22 @@ Get-FileHash C:\Users\<USER>\.config\opencode\plugins\billing-guard.ts -Algorith
 pwsh -NoProfile -ExecutionPolicy Bypass -File C:\Users\<USER>\.config\opencode\orchestrator\tests\runtime-guard-test.ps1
 ```
 
-Shortest recovery:
+Recovery on the original host or from an equivalent trusted backup:
 
-1. Set `AUTO-FREE`; do not activate a paid profile to “fix” a blocked free path.
-2. Check evidence `revalidate_by`; if stale, refresh from an authoritative public source or keep the pool empty and fail closed.
-3. Recheck the guard hash and canonical/mirror equality.
-4. If the background service is still using an older plugin, restart it only when sessions are idle.
-5. Confirm `websearch` deny only on the intended Orchestrator agents with `opencode debug agents`.
-6. Restore from the newest timestamped checkpoint or backup if configuration changes cannot be reconciled.
+1. Pause inference and keep `AUTO-FREE` selected. Do not switch to a paid profile to clear a block.
+2. If restoration is needed, preserve the current files first. Verify **both** backup files against the SHA-256 in section 2 before copying anything. Replace only the canonical and mirror files with the matching verified V2 copies. Never use `checkpoint-corrective-guard-20261204-044439` or choose a backup by timestamp alone. If either file is missing or does not match, stop and obtain the verified copy; keep inference paused.
+3. Recheck both installed hashes. Confirm the local state, registry, and cooldown ledger are present, and check each model's `revalidate_by`. If evidence is missing, stale, or ambiguous, leave the pool unavailable rather than permitting paid fallback.
+4. Restart the affected OpenCode background service only when its sessions are idle. Check that the expected V2 plugin loads and the five observed hooks register. Confirm the intended agent-scoped `websearch` deny with `opencode debug agents`.
+5. Before resuming normal use, repeat the isolated block check with a verified local test harness that cannot make a paid upstream request. If the harness or required records are unavailable, leave inference paused. A successful block does not demonstrate coverage of other dispatch paths.
 
 Known limitations to keep visible:
 
-- Two verified free models are in the AUTO-FREE pool: `openrouter/baidu/ernie-5.5-flash-preview:free` and `openrouter/openrouter/free`; a block with fewer models is expected if the pool empties.
-- Billing evidence is time-limited and must be revalidated per model by `2026-12-05T10:42:48Z` (or replaced).
+- At the time of the incident, two verified free models were in the AUTO-FREE pool: `openrouter/baidu/ernie-5.5-flash-preview:free` and `openrouter/openrouter/free`; a block with fewer models is expected if the pool empties.
+- The recorded evidence expired at `2026-12-05T10:42:48Z`. Verify fresh per-model pricing before relying on either route.
 - V2 hook coverage is best-effort where OpenCode actually invokes the registered domains; it is not proof of every internal or nested dispatch path.
 - `model.transform` / `agent.transform` are no-ops in 2.4.4 despite appearing in the runtime object shape.
 - `codesearch` does not exist in this build.
 - Profile-scoped permissions are unsupported; the `websearch` deny is agent-scoped.
 - Benchmark validation cannot detect fabricated benchmark data; reviewer judgement remains required.
-- Fail-closed on missing/corrupt `profile-state.json` (guard returns `{ok: false, reason: "guard state unavailable"}`).
-- AUTO-FREE eligibility enforces all documented risk fields (`metered_risk`, `overage_risk`, `gateway_downstream_billing`).
-- Hook-registration failures throw; the plugin cannot load with zero active enforcement hooks when `session`, `aisdk`, `agent`, or `model` hook registration is unavailable.
-- Effective-model resolution prefers the pinned session model (`ctx.session.get({sessionID})`) and falls back to payload model fields only when no session context exists.
 - The billing guard is service-wide, not limited to `scope_agents`.
 - A verified post-fix guard copy exists: `plugins/billing-guard.ts` and `orchestrator/billing-guard-plugin.mjs` are byte-identical with SHA-256 `386A2AAD85A3BB7F48F775A85F481AE57732232B04C8736852CE01B24838C82C`. The corrective checkpoint (`checkpoint-corrective-guard-20261204-044439`) contains the broken V1 guard and must not be used as a rollback target.
