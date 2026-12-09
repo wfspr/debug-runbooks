@@ -323,6 +323,11 @@ The shortest reliable diagnostic and recovery procedure.
   </thead>
   <tbody>
     <tr>
+      <td style="white-space: nowrap;">2026-12-09</td>
+      <td><a href="windows/2026-12-09-9router-0.5.131-unigetui-ebusy-norton-cpu-investigation.md">9Router npm <code>EBUSY</code> update recovery (<code>0.5.128</code> → <code>0.5.131</code>) and Norton CPU investigation — UniGetUI update failed with <code>EBUSY</code>, resolved by stopping only <code>9router</code> under PM2, updating manually, and verifying PID 14484 on <code>127.0.0.1:20138</code> (HTTP 200, 43 models); host 88.3% CPU spike traced to NortonSvc (64.75%) during a 1.7 TB Full Virus Scan (0 threats found)</a></td>
+      <td style="white-space: nowrap;">Fixed / Verified; follow-up items remain</td>
+    </tr>
+    <tr>
       <td style="white-space: nowrap;">2026-12-04</td>
       <td><a href="windows/2026-12-04-opencode-orchestrator-auto-free-billing-guard-repair.md">OpenCode Orchestrator AUTO-FREE billing guard repair — V1 plugin load failure under 2.4.4, persisted ERNIE session override, HTTP 402/cooldown handling, billing-aware reroll, V2 domain-hook repair, controlled background-service restart, scoped <code>websearch</code> deny, runtime tests, rollback and Brunei PDPO notes</a></td>
       <td style="white-space: nowrap;">Partial / Incident record; observed path verified, standalone repair not included</td>
