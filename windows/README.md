@@ -14,6 +14,7 @@ The 2026-12-04 runbook records a static-vs-effective model mismatch: agent front
 
 | Date | Runbook | Status |
 | --- | --- | --- |
+| 2026-12-09 | [9Router npm `EBUSY` update recovery and Norton CPU investigation](2026-12-09-9router-0.5.131-unigetui-ebusy-norton-cpu-investigation.md) | Fixed / Verified; follow-up items remain |
 | 2026-11-23 | [9Router npm `EBUSY` update: lessons beyond stopping PM2](2026-11-23-9router-ebusy-lessons-beyond-pm2-stop.md) | Fixed / Verified; follow-up items remain |
 | 2026-10-21 | [Codex desktop and Ollama restoration recovered native OpenAI models](2026-10-21-codex-desktop-ollama-restore-openai-catalog.md) | Fixed / Verified; follow-up items remain |
 | 2026-10-21 | [OmniRoute npm `EBUSY` upgrade failure under PM2](2026-10-21-omniroute-npm-ebusy-pm2-update-recovery.md) | Fixed / Verified; follow-up items remain |
