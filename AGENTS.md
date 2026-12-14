@@ -1,5 +1,9 @@
 # Repository Guidelines
 
+## Writing a runbook (all AI tools)
+
+Any AI assistant adding or editing a runbook here, whether a desktop app, IDE agent, or terminal CLI/TUI, must follow [`skills/debug-runbooks/SKILL.md`](skills/debug-runbooks/SKILL.md). It covers when to offer a runbook, the required header, the required `## Credits` section naming your harness and model, systems tagging, the exposure audit, and the live-site check. Every runbook must credit the AI that produced it.
+
 ## Project Structure & Module Organization
 
 This repository contains verified debugging runbooks plus a static website (`site/`) that publishes them.
