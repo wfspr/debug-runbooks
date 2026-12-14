@@ -8,6 +8,11 @@
 
 **Authored with:** Anthropic Claude app (cloud session linked to the Claude desktop app), Claude Opus 5.5
 
+*EDIT*
+Date: - 2026-12-14
+Edited what: - Added a Credits section so the site shows the AI tools used; the header line alone is not read as provenance.
+Edited by: - Claude Opus 5.5 (Claude desktop app) at the repository owner's request.
+
 ---
 
 ## 1. Summary
@@ -240,3 +245,13 @@ Get-ScheduledTaskInfo "GitHub Clone New Repos" | select LastRunTime, LastTaskRes
 ```
 
 Check the script arguments and the `origin` remotes for an old username only after authentication is confirmed good.
+
+---
+
+## 12. Credits
+
+Diagnosis, the fix commands and this runbook were produced with **Claude** (Anthropic Claude desktop app, cloud session linked to the operator's PC), model **Claude Opus 5.5**, working from command output the operator pasted into the chat.
+
+Every command was run by the operator on the host. The assistant did not have shell access to the PC during the fix.
+
+Role: diagnosis, runbook authoring.

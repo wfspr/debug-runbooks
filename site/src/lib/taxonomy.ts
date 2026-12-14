@@ -50,6 +50,7 @@ export const TERMS: Term[] = [
   { id: "f0d", label: "Stage F0D policy gateway", group: "gateways", pattern: /\bF0D\b/g },
 
   { id: "oauth", label: "OAuth", group: "auth", pattern: /\bOAuth\b/gi },
+  { id: "github-cli", label: "GitHub CLI", group: "auth", pattern: /\b(GitHub CLI|gh auth)\b/gi },
   { id: "keychain", label: "macOS Keychain", group: "auth", pattern: /\bKeychain\b/gi },
   { id: "secretref", label: "SecretRef", group: "auth", pattern: /\bSecretRefs?\b/g },
 
@@ -58,6 +59,7 @@ export const TERMS: Term[] = [
 
   { id: "launchd", label: "launchd / LaunchAgents", group: "runtime", pattern: /\b(launchd|LaunchAgents?|launchctl)\b/gi },
   { id: "pm2", label: "PM2", group: "runtime", pattern: /\bPM2\b/gi },
+  { id: "task-scheduler", label: "Windows Task Scheduler", group: "runtime", pattern: /\b(Task Scheduler|scheduled tasks?|Register-ScheduledTask)\b/gi },
   { id: "nodejs", label: "Node.js runtime", group: "runtime", pattern: /\bNode\.js\b/gi },
   { id: "homebrew", label: "Homebrew", group: "runtime", pattern: /\bHomebrew\b/gi },
 
