@@ -2,6 +2,14 @@
 
 The [root README](../README.md#windows) contains the complete dated Windows index.
 
+## GitHub startup clone task
+
+| Date | Runbook | Status |
+| --- | --- | --- |
+| 2026-12-14 | [GitHub startup clone task: expired `gh` token, not the renamed username](2026-12-14-github-startup-clone-expired-gh-token.md) | Fixed / Verified; follow-up items remain |
+
+The 2026-12-14 runbook covers a PowerShell window that ran a repository-cloning scheduled task at every login after the GitHub account was renamed. The scheduled scripts and all local remotes already used the new owner; the fault found was an invalid GitHub CLI token (`HTTP 401`), and re-authenticating made the task finish with result `0`. It also records removing a duplicate clone after an uncommitted/unpushed safety check, and a daily `robocopy` scheduled task copying the GitHub folder to OneDrive. A full reboot, the other two GitHub tasks, and the scheduled 10:00 PM copy remain unverified.
+
 ## OpenCode Orchestrator AUTO-FREE billing guard repair
 
 | Date | Runbook | Status |

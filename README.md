@@ -323,6 +323,11 @@ The shortest reliable diagnostic and recovery procedure.
   </thead>
   <tbody>
     <tr>
+      <td style="white-space: nowrap;">2026-12-14</td>
+      <td><a href="windows/2026-12-14-github-startup-clone-expired-gh-token.md">GitHub startup clone task: expired <code>gh</code> token, not the renamed username — scripts and remotes already used the new owner; <code>gh auth status</code> showed HTTP 401; re-login fixed the task (result 0); duplicate clone removed; daily <code>robocopy</code> to OneDrive added</a></td>
+      <td style="white-space: nowrap;">Fixed / Verified; follow-up items remain</td>
+    </tr>
+    <tr>
       <td style="white-space: nowrap;">2026-12-04</td>
       <td><a href="windows/2026-12-04-opencode-orchestrator-auto-free-billing-guard-repair.md">OpenCode Orchestrator AUTO-FREE billing guard repair — V1 plugin load failure under 2.4.4, persisted ERNIE session override, HTTP 402/cooldown handling, billing-aware reroll, V2 domain-hook repair, controlled background-service restart, scoped <code>websearch</code> deny, runtime tests, rollback and Brunei PDPO notes</a></td>
       <td style="white-space: nowrap;">Partial / Incident record; observed path verified, standalone repair not included</td>
