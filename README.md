@@ -323,6 +323,11 @@ The shortest reliable diagnostic and recovery procedure.
   </thead>
   <tbody>
     <tr>
+      <td style="white-space: nowrap;">2026-12-17</td>
+      <td><a href="windows/2026-12-17-codex-userpromptsubmit-hook-review.md">Codex UserPromptSubmit hook review notice and Honcho diagnosis — earlier logged hook runs exited successfully; Codex's review gate was not proof of failure; user reports notice cleared, fresh runtime confirmation pending</a></td>
+      <td style="white-space: nowrap;">Partial / User reports notice cleared; live hook recheck pending</td>
+    </tr>
+    <tr>
       <td style="white-space: nowrap;">2026-12-14</td>
       <td><a href="windows/2026-12-14-github-startup-clone-expired-gh-token.md">GitHub startup clone task: expired <code>gh</code> token, not the renamed username — scripts and remotes already used the new owner; <code>gh auth status</code> showed HTTP 401; re-login fixed the task (result 0); duplicate clone removed; daily <code>robocopy</code> to OneDrive added</a></td>
       <td style="white-space: nowrap;">Fixed / Verified; follow-up items remain</td>

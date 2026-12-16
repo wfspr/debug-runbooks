@@ -2,6 +2,14 @@
 
 The [root README](../README.md#windows) contains the complete dated Windows index.
 
+## Codex UserPromptSubmit hook review notice
+
+| Date | Runbook | Status |
+| --- | --- | --- |
+| 2026-12-17 | [Codex UserPromptSubmit hook review notice and Honcho diagnosis](2026-12-17-codex-userpromptsubmit-hook-review.md) | Partial / User reports notice cleared; live hook recheck pending |
+
+The investigation found that the Codex review notice referred to a configured command that wraps the Honcho prompt hook. Prior saved executions exited successfully, and Codex's review notice alone did not prove a hook failure. The user later reported that the notice stopped appearing; a fresh runtime log entry was not available to confirm the current state.
+
 ## GitHub startup clone task
 
 | Date | Runbook | Status |
