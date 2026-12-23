@@ -323,6 +323,11 @@ The shortest reliable diagnostic and recovery procedure.
   </thead>
   <tbody>
     <tr>
+      <td style="white-space: nowrap;">2026-12-23</td>
+      <td><a href="windows/2026-12-23-bfi-oss-portal-unknown-attribution.md">BFI OSS Portal PWA: "Unknown on Unknown" release attribution (2026.12.3.7) — scheduled refresh used <code>generate-data.ps1</code>'s <code>Unknown</code> defaults for <code>-AIModel</code>/<code>-Harness</code>; <code>window.releaseNotes</code> in <code>data.js</code> (not <code>data.meta.js</code>) fed the "via X on Y" line; commit <code>ed0ebe7</code> corrected both JSON copies and pinned the render-time credit in <code>index.html</code> via <code>PROVENANCE_OVERRIDES</code> to Nemotron 3.5 Lightning (OpenRouter) on OpenCode CLI</a></td>
+      <td style="white-space: nowrap;">Fixed / Verified; follow-up items remain</td>
+    </tr>
+    <tr>
       <td style="white-space: nowrap;">2026-12-17</td>
       <td><a href="windows/2026-12-17-codex-userpromptsubmit-hook-review.md">Codex UserPromptSubmit hook review notice and Honcho diagnosis — earlier logged hook runs exited successfully; Codex's review gate was not proof of failure; user reports notice cleared, fresh runtime confirmation pending</a></td>
       <td style="white-space: nowrap;">Partial / User reports notice cleared; live hook recheck pending</td>

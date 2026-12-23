@@ -2,6 +2,14 @@
 
 The [root README](../README.md#windows) contains the complete dated Windows index.
 
+## BFI OSS Portal PWA: "Unknown on Unknown" release attribution
+
+| Date | Runbook | Status |
+| --- | --- | --- |
+| 2026-12-23 | [BFI OSS Portal PWA: "Unknown on Unknown" release attribution (2026.12.3.7)](2026-12-23-bfi-oss-portal-unknown-attribution.md) | Fixed / Verified; follow-up items remain |
+
+The 2026-12-23 runbook traces `Version 2026.12.3.7 via Unknown on Unknown` to `generate-data.ps1`'s `-AIModel`/`-Harness` defaults (`"Unknown"`) during a scheduled refresh, the embedded `window.releaseNotes` in `data.js` (not `data.meta.js`), and the absence of a `2026.12.3.7` entry in `index.html`'s `PROVENANCE_OVERRIDES`. Commit `ed0ebe7` corrected both data copies and pinned the render-time credit to `Nemotron 3.5 Lightning (OpenRouter)` on `OpenCode CLI`. Today's checks confirmed valid 60-entry JSON and served files on `8123` and production; the `8214` sandbox copy still lacks the render-time pin, and the reported missing-comma JSON state is not visible in committed history.
+
 ## Codex UserPromptSubmit hook review notice
 
 | Date | Runbook | Status |
