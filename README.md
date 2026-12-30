@@ -323,6 +323,11 @@ The shortest reliable diagnostic and recovery procedure.
   </thead>
   <tbody>
     <tr>
+      <td style="white-space: nowrap;">2026-12-30</td>
+      <td><a href="windows/2026-12-30-opencode-cli-windows-placeholder.md">OpenCode CLI 2.7.0: Windows executable placeholder after npm update - blocked postinstall left a 229-byte placeholder; restored the verified platform executable without weakening AUTO-FREE</a></td>
+      <td style="white-space: nowrap;">Fixed / Verified; follow-up items remain</td>
+    </tr>
+    <tr>
       <td style="white-space: nowrap;">2026-12-23</td>
       <td><a href="windows/2026-12-23-bfi-oss-portal-unknown-attribution.md">BFI OSS Portal PWA: "Unknown on Unknown" release attribution (2026.12.3.7) — scheduled refresh used <code>generate-data.ps1</code>'s <code>Unknown</code> defaults for <code>-AIModel</code>/<code>-Harness</code>; <code>window.releaseNotes</code> in <code>data.js</code> (not <code>data.meta.js</code>) fed the "via X on Y" line; commit <code>ed0ebe7</code> corrected both JSON copies and pinned the render-time credit in <code>index.html</code> via <code>PROVENANCE_OVERRIDES</code> to Nemotron 3.5 Lightning (OpenRouter) on OpenCode CLI</a></td>
       <td style="white-space: nowrap;">Fixed / Verified; follow-up items remain</td>

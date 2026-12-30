@@ -2,6 +2,14 @@
 
 The [root README](../README.md#windows) contains the complete dated Windows index.
 
+## OpenCode CLI 2.7.0: Windows executable placeholder after npm update
+
+| Date | Runbook | Status |
+| --- | --- | --- |
+| 2026-12-30 | [OpenCode CLI 2.7.0: Windows executable placeholder after npm update](2026-12-30-opencode-cli-windows-placeholder.md) | Fixed / Verified; follow-up items remain |
+
+The npm install succeeded but left a 229-byte executable placeholder after postinstall was blocked. Copying the matching Windows x64 dependency executable restored both version checks; the AUTO-FREE authorization guard remained fail-closed. Inference, authentication and reboot persistence were not tested.
+
 ## BFI OSS Portal PWA: "Unknown on Unknown" release attribution
 
 | Date | Runbook | Status |
